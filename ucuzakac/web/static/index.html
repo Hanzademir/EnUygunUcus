@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UcuzaKaç — Öğrenci Bütçesi Seyahat &amp; Uçuş Radarı</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0d1628;
+      --surface-2: #121f38;
+      --border: #1e2e4d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.15);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill-mini {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text);
+      margin-top: 6px;
+    }
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 26px 30px;
+      max-width: 1280px;
+      overflow-y: auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar h2 { margin: 0; font-size: 22px; font-weight: 800; }
+    .topbar p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+    .btn {
+      background: var(--cyan);
+      color: #06101f;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    /* Controls Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--cyan); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+    .pkg-card:hover { border-color: rgba(6, 182, 212, 0.55); }
+    .pkg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pkg-title { font-size: 17px; font-weight: 800; margin: 0; }
+    .pkg-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-soft); color: #6ee7b7; }
+    .badge-cyan { background: var(--cyan-soft); color: #67e8f9; }
+    .badge-orange { background: var(--orange-soft); color: #fdba74; }
+    .price-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+    .breakdown {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .b-row { display: flex; justify-content: space-between; gap: 8px; }
+    .b-row span:first-child { color: var(--muted); }
+    .tip-box {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 8px 10px;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+    .link-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .loader {
+      padding: 28px;
+      text-align: center;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; height: 38px; }
+    .checkbox-row input { width: auto; }
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; padding: 10px; }
+      .brand, .sidebar-foot { display: none; }
+      .nav-btn { width: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="UcuzaKaç Logo" />
+      <div>
+        <h1>UcuzaKaç</h1>
+        <span>Öğrenci Seyahat Radarı</span>
+      </div>
+    </div>
+    <button class="nav-btn active" onclick="showTab('plan', this)">🎒 Vizesiz Paket Planla</button>
+    <button class="nav-btn" onclick="showTab('flights', this)">✈️ Canlı Uçuş Ara</button>
+    <button class="nav-btn" onclick="showTab('stays', this)">🏨 Hostel, Otel &amp; Araç</button>
+    <button class="nav-btn" onclick="showTab('deals', this)">🔥 Kampanya &amp; Error Fare</button>
+    <button class="nav-btn" onclick="showTab('holidays', this)">📅 Tatil Takvimi</button>
+    <button class="nav-btn" onclick="showTab('mail', this)">📧 Konsept E-posta Bülteni</button>
+    <button class="nav-btn" onclick="showTab('tracked', this)">🔔 Fiyat Alarmları</button>
+    <button class="nav-btn" onclick="showTab('hacks', this)">🧠 Seyahat Hackleri</button>
+    <button class="nav-btn" onclick="showTab('settings', this)">⚙️ Lokasyon &amp; Ayarlar</button>
+
+    <div class="sidebar-foot">
+      <div id="profileSummary">Yükleniyor...</div>
+      <a class="pill-mini" href="/popup" target="_blank" style="text-decoration:none;">🎯 Mini Pop-up Modu →</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 1. PAKET PLANLA -->
+    <section id="tab-plan" class="section active">
+      <div class="topbar">
+        <div>
+          <h2>🎒 Vizesiz &amp; Öğrenci Bütçesi Paket Planlayıcı</h2>
+          <p>Uçak (aktarmalı dahil) + Hostel/Pansiyon + Günlük Yemek &amp; Ulaşım toplam maliyetini tek ekranda karşılaştır.</p>
+        </div>
+        <button class="btn btn-orange" onclick="runRandomEscape()">🎲 Rastgele Ucuz Kaçış Öner</button>
+      </div>
+
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label>Bölge</label>
+            <select id="planRegion">
+              <option value="vizesiz">🌍 Tüm Vizesiz Yurt Dışı</option>
+              <option value="balkanlar">🏔️ Balkanlar (1-2 saat)</option>
+              <option value="japonya_kore">🇯🇵 Japonya &amp; Güney Kore</option>
+              <option value="asya">🌴 Güneydoğu Asya &amp; Maldivler</option>
+              <option value="kafkasya">🪪 Kafkasya (Sadece Kimlikle!)</option>
+              <option value="ortadogu">🏜️ Orta Doğu &amp; Fas</option>
+              <option value="orta_asya">⛰️ Orta Asya</option>
+              <option value="yurtici">🇹🇷 Yurt İçi (Türkiye)</option>
+              <option value="all">✨ Hepsi</option>
+            </select>
+          </div>
+          <div>
+            <label>Uzaklık</label>
+            <select id="planDistance">
+              <option value="all">Tüm Mesafeler</option>
+              <option value="yurtici">Yurt İçi</option>
+              <option value="yakin">Yakın (1-3 saat)</option>
+              <option value="orta">Orta (3-6 saat)</option>
+              <option value="uzak">Uzak (7+ saat — Japonya/Asya)</option>
+            </select>
+          </div>
+          <div>
+            <label>Gün Sayısı</label>
+            <input id="planDays" type="number" value="5" min="2" max="30" />
+          </div>
+          <div>
+            <label>Kalkış Tarihi</label>
+            <input id="planDate" type="date" />
+          </div>
+          <div>
+            <label>Konaklama</label>
+            <select id="planTier">
+              <option value="hostel">Hostel / Pansiyon (Öğrenci)</option>
+              <option value="hotel">Ekonomik Otel</option>
+            </select>
+          </div>
+          <div>
+            <label>Seçenekler</label>
+            <div class="checkbox-row">
+              <input id="planLive" type="checkbox" checked /> <span style="font-size:12.5px;">Canlı Uçuş Çek</span>
+              <input id="planCar" type="checkbox" style="margin-left:8px;" /> <span style="font-size:12.5px;">+ Araç</span>
+            </div>
+          </div>
+          <div>
+            <button class="btn" style="width:100%;justify-content:center;" onclick="loadPackages()">🚀 Paketleri Bul</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="planBanner"></div>
+      <div id="planResults" class="cards-grid"></div>
+    </section>
+
+    <!-- 2. CANLI UÇUŞ ARA -->
+    <section id="tab-flights" class="section">
+      <div class="topbar">
+        <div>
+          <h2>✈️ Canlı En Ucuz Uçuş Arama (IST + SAW Paralel)</h2>
+          <p>Google Flights canlı fiyatları + aktarmalı öğrenci rotaları + Enuygun, Kiwi, Turna, Ucuzabilet &amp; Skiplagged linkleri.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Nereden (Şehir/IATA)</label><input id="flOrigin" value="IST,SAW" placeholder="IST,SAW veya ESB" /></div>
+          <div><label>Nereye (IATA)</label><input id="flDest" value="NRT" placeholder="NRT, KIX, BEG, BKK, TBS" /></div>
+          <div><label>Gidiş Tarihi</label><input id="flDep" type="date" /></div>
+          <div><label>Dönüş Tarihi (Opsiyonel)</label><input id="flRet" type="date" /></div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="searchFlightsUI()">🔍 Canlı Tara</button></div>
+        </div>
+      </div>
+      <div id="flightResults"></div>
+    </section>
+
+    <!-- 3. HOSTEL, OTEL & ARAÇ -->
+    <section id="tab-stays" class="section">
+      <div class="topbar">
+        <div>
+          <h2>🏨 Öğrenci Hosteli, Pansiyon, Otel &amp; Araç Kiralama</h2>
+          <p>Hostelworld, Agoda (Asya/Japonya), Booking, Otelz, Enuygun, Yolcu360 ve DiscoverCars tek ekranda.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Şehir veya IATA Kodu</label><input id="stDest" value="TYO" placeholder="TYO, BEG, BKK, AYT, Saraybosna" /></div>
+          <div><label>Giriş Tarihi</label><input id="stCheckin" type="date" /></div>
+          <div><label>Gece Sayısı</label><input id="stNights" type="number" value="5" min="1" max="30" /></div>
+          <div><label>Kişi</label><input id="stAdults" type="number" value="1" min="1" max="10" /></div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="searchStaysUI()">🏨 Hesapla &amp; Linkleri Getir</button></div>
+        </div>
+      </div>
+      <div id="staysResults"></div>
+    </section>
+
+    <!-- 4. KAMPANYA RADARI -->
+    <section id="tab-deals" class="section">
+      <div class="topbar">
+        <div>
+          <h2>🔥 Canlı Kampanya &amp; Hatalı Bilet (Error Fare) Radarı</h2>
+          <p>Ucuza Uçak (TR), Travel-Dealz ve Secret Flying anlık akışları + Pegasus/AJet/THY kampanya merkezleri.</p>
+        </div>
+        <button class="btn" onclick="loadDeals()">🔄 Yenile</button>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Anahtar Kelime Filtresi</label><input id="dealQuery" placeholder="ör. Japan, Tokyo, Pegasus, Milan, Asia..." /></div>
+          <div>
+            <label>Kaynak Bölgesi</label>
+            <select id="dealRegion">
+              <option value="all">Tümü (TR + Global)</option>
+              <option value="tr">Sadece Türkiye (TR)</option>
+              <option value="global">Global Error Fares</option>
+            </select>
+          </div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="loadDeals()">Filtrele</button></div>
+        </div>
+      </div>
+      <div id="dealsResults"></div>
+    </section>
+
+    <!-- 5. TATİL TAKVİMİ -->
+    <section id="tab-holidays" class="section">
+      <div class="topbar">
+        <div>
+          <h2>📅 Resmi Tatil &amp; İzin Birleştirme Takvimi</h2>
+          <p>Türkiye veya seçtiğin herhangi bir ülkenin tatillerine göre 1-2 ay önceden en ucuz uçuş penceresini yakala.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Ülke Kodu (ISO-2)</label><input id="holCountry" value="TR" placeholder="TR, DE, GB, US, NL..." /></div>
+          <div><label>Kaç Ay İleri?</label><input id="holMonths" type="number" value="8" min="1" max="12" /></div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="loadHolidays()">📅 Takvimi Getir</button></div>
+        </div>
+      </div>
+      <div id="holidaysResults"></div>
+    </section>
+
+    <!-- 6. E-POSTA BÜLTENİ -->
+    <section id="tab-mail" class="section">
+      <div class="topbar">
+        <div>
+          <h2>📧 Konseptli Seyahat E-posta Bülteni</h2>
+          <p>Haftalık/aylık veya yaklaşan tatile özel şık HTML seyahat bülteni oluştur, önizle veya doğrudan mail at.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Alıcı E-posta</label><input id="mailTo" type="email" placeholder="ornek@gmail.com" /></div>
+          <div>
+            <label>Bülten Konsepti</label>
+            <select id="mailConcept">
+              <option value="">🎲 Rastgele Konsept Seç</option>
+              <option value="balkan_weekend">🏔️ Vizesiz Balkanlar Kaçamağı</option>
+              <option value="japan_korea_hack">🇯🇵 Aktarmalı Japonya &amp; Kore</option>
+              <option value="asia_backpacker">🌴 Güneydoğu Asya Sırt Çantalı</option>
+              <option value="id_card_caucasus">🪪 Sadece Kimlikle Kafkasya</option>
+              <option value="turkey_escape">🇹🇷 Yurt İçi Ekonomik Hafta Sonu</option>
+            </select>
+          </div>
+          <div>
+            <label>Seçenekler</label>
+            <div class="checkbox-row">
+              <input id="mailHoliday" type="checkbox" checked /> <span style="font-size:12.5px;">Sıradaki Tatile Hizala</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="sendMailUI(true)">👁️ Önizle</button>
+            <button class="btn btn-orange" onclick="sendMailUI(false)">📨 Mail Gönder</button>
+          </div>
+        </div>
+      </div>
+      <div id="mailResult"></div>
+    </section>
+
+    <!-- 7. FİYAT ALARMLARI -->
+    <section id="tab-tracked" class="section">
+      <div class="topbar">
+        <div>
+          <h2>🔔 Fiyat Alarmları &amp; Takip Listesi</h2>
+          <p>Belirlediğin TL fiyatının altına düşen uçuşlarda otomatik masaüstü bildirimi al.</p>
+        </div>
+        <button class="btn btn-orange" onclick="checkTrackedNow()">⚡ Şimdi Kontrol Et</button>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Kalkış</label><input id="trOrig" value="IST" /></div>
+          <div><label>Varış</label><input id="trDest" value="NRT" /></div>
+          <div><label>Tarih</label><input id="trDate" type="date" /></div>
+          <div><label>Hedef Fiyat (TRY)</label><input id="trPrice" type="number" value="18000" /></div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="addTrackedUI()">+ Takibe Al</button></div>
+        </div>
+      </div>
+      <div id="trackedResults"></div>
+    </section>
+
+    <!-- 8. SEYAHAT HACKLERİ -->
+    <section id="tab-hacks" class="section">
+      <div class="topbar">
+        <div>
+          <h2>🧠 Öğrenci Seyahat Hackleri &amp; Gizli Stratejiler</h2>
+          <p>Japonya/Asya aktarma tüyoları, öğrenci kulüpleri, hatalı fiyat (error fare) kuralları ve en iyi siteler.</p>
+        </div>
+      </div>
+      <div id="hacksResults" class="cards-grid"></div>
+    </section>
+
+    <!-- 9. AYARLAR -->
+    <section id="tab-settings" class="section">
+      <div class="topbar">
+        <div>
+          <h2>⚙️ Lokasyon, Ülke Takvimi &amp; SMTP Ayarları</h2>
+          <p>Yaşadığın şehri, ülkenin tatil takvimini, para birimini ve otomatik e-posta zamanlayıcısını ayarla.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Yaşadığın Şehir / Havalimanı</label><input id="setCity" placeholder="Istanbul, Ankara, Izmir..." /></div>
+          <div><label>Ülke Kodu (Tatil Takvimi)</label><input id="setCountry" placeholder="TR, DE, GB, US..." /></div>
+          <div><label>Para Birimi</label><select id="setCurrency"><option value="TRY">TRY (₺)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option></select></div>
+          <div><label>Tavan Bütçe (TRY)</label><input id="setBudget" type="number" /></div>
+          <div><label>Bülten Sıklığı</label><select id="setSchedule"><option value="weekly">Haftalık (Pazartesi)</option><option value="monthly">Aylık (Ayın 1'i)</option><option value="daily">Günlük</option><option value="off">Kapalı</option></select></div>
+          <div><label>Tatilden Kaç Gün Önce Uyar?</label><input id="setLead" type="number" value="45" /></div>
+          <div><label>Varsayılan Alıcı E-posta</label><input id="setRecip" type="email" /></div>
+          <div><label>SMTP Sunucu</label><input id="setSmtpHost" value="smtp.gmail.com" /></div>
+          <div><label>SMTP Port</label><input id="setSmtpPort" type="number" value="587" /></div>
+          <div><label>SMTP Kullanıcı (Gönderici)</label><input id="setSmtpUser" type="email" /></div>
+          <div><label>SMTP Uygulama Şifresi</label><input id="setSmtpPass" type="password" placeholder="16 haneli Gmail App Password" /></div>
+          <div><button class="btn" style="width:100%;justify-content:center;" onclick="saveSettingsUI()">💾 Ayarları Kaydet</button></div>
+        </div>
+      </div>
+      <div id="settingsStatus"></div>
+    </section>
+  </main>
+
+  <script>
+    function futureDate(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    document.getElementById('planDate').value = futureDate(45);
+    document.getElementById('flDep').value = futureDate(45);
+    document.getElementById('stCheckin').value = futureDate(45);
+    document.getElementById('trDate').value = futureDate(45);
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'deals' && !window._dealsLoaded) loadDeals();
+      if (name === 'holidays' && !window._holLoaded) loadHolidays();
+      if (name === 'tracked') loadTracked();
+      if (name === 'hacks' && !window._hacksLoaded) loadHacks();
+    }
+
+    async function loadProfile() {
+      const res = await fetch('/api/profile');
+      const p = await res.json();
+      document.getElementById('profileSummary').innerHTML =
+        `📍 <strong>${p.home_city}</strong> (${p.home_airports.join(', ')})<br/>🌍 Takvim: <strong>${p.country_code}</strong> • ${p.currency}`;
+      document.getElementById('flOrigin').value = p.home_airports.join(',');
+      document.getElementById('holCountry').value = p.country_code;
+      document.getElementById('mailTo').value = p.smtp.recipient_email || '';
+      document.getElementById('setCity').value = p.home_city;
+      document.getElementById('setCountry').value = p.country_code;
+      document.getElementById('setCurrency').value = p.currency;
+      document.getElementById('setBudget').value = p.max_budget_try;
+      document.getElementById('setSchedule').value = p.digest_schedule;
+      document.getElementById('setLead').value = p.holiday_lead_days;
+      document.getElementById('setRecip').value = p.smtp.recipient_email || '';
+      document.getElementById('setSmtpHost').value = p.smtp.host || 'smtp.gmail.com';
+      document.getElementById('setSmtpPort').value = p.smtp.port || 587;
+      document.getElementById('setSmtpUser').value = p.smtp.user || '';
+      document.getElementById('setSmtpPass').value = p.smtp.password || '';
+    }
+
+    function renderPackages(packages) {
+      if (!packages || !packages.length) {
+        return '<div class="card">Bu filtrelerde paket bulunamadı.</div>';
+      }
+      return packages.map(p => `
+        <div class="pkg-card">
+          <div class="pkg-head">
+            <div>
+              <h3 class="pkg-title">✈️ ${p.city}, ${p.country}</h3>
+              <div class="pkg-sub">🛂 ${p.visa_note} • ${p.flight_hours}s uçuş</div>
+            </div>
+            <span class="badge ${p.flight.is_live ? 'badge-green' : 'badge-cyan'}">${p.flight.is_live ? 'CANLI FİYAT' : 'SEZON TAHMİNİ'}</span>
+          </div>
+          <div class="price-big">${p.totals.grand_total_fmt} <span style="font-size:12px;color:var(--muted);font-weight:500;">/ ${p.days} gün toplam (yemek dahil)</span></div>
+          <div class="breakdown">
+            <div class="b-row"><span>Uçak (${p.flight.origin} → ${p.flight.destination})</span><strong>${p.flight.price_fmt}</strong></div>
+            <div class="b-row"><span>Uçuş Detayı</span><span>${p.flight.summary}</span></div>
+            <div class="b-row"><span>${p.accommodation.tier} (${p.nights} gece)</span><strong>${p.accommodation.total_fmt}</strong></div>
+            <div class="b-row"><span>Günlük Yemek &amp; Ulaşım</span><span>${p.daily_expenses.total_fmt}</span></div>
+            ${p.car_rental.included ? `<div class="b-row"><span>Araç Kiralama</span><strong>${p.car_rental.total_fmt}</strong></div>` : ''}
+          </div>
+          <div class="tip-box">🎒 ${p.student_tip}</div>
+          <div class="link-row">
+            ${(p.links.flights || []).slice(0,2).map(l => `<a class="btn btn-sm" href="${l.url}" target="_blank">${l.provider.split(' ')[0]} Uçuş</a>`).join('')}
+            ${(p.links.stays || []).slice(0,2).map(l => `<a class="btn btn-sm btn-ghost" href="${l.url}" target="_blank">${l.provider.split(' ')[0]}</a>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadPackages() {
+      const box = document.getElementById('planResults');
+      document.getElementById('planBanner').innerHTML = '';
+      box.innerHTML = '<div class="loader">🛰️ En ucuz vizesiz paketler ve canlı uçuşlar taranıyor...</div>';
+      const qs = new URLSearchParams({
+        region: document.getElementById('planRegion').value,
+        distance: document.getElementById('planDistance').value,
+        days: document.getElementById('planDays').value,
+        depart_date: document.getElementById('planDate').value,
+        accommodation_tier: document.getElementById('planTier').value,
+        include_car: document.getElementById('planCar').checked,
+        live: document.getElementById('planLive').checked,
+        limit: 6,
+      });
+      const res = await fetch('/api/plan?' + qs);
+      const data = await res.json();
+      box.innerHTML = renderPackages(data.packages);
+    }
+
+    async function runRandomEscape() {
+      const box = document.getElementById('planResults');
+      box.innerHTML = '<div class="loader">🎲 Yaklaşan tatile göre rastgele konseptli kaçış planlanıyor...</div>';
+      const res = await fetch('/api/random-escape?use_next_holiday=true&live=false');
+      const data = await res.json();
+      const hol = data.holiday_aligned ? ` • 📅 ${data.holiday_aligned.local_name} (${data.holiday_aligned.date})` : '';
+      document.getElementById('planBanner').innerHTML = `
+        <div class="card" style="border-color:var(--orange);background:var(--orange-soft);">
+          <strong>${data.concept.title}</strong>${hol}<br/>
+          <span style="font-size:13px;color:#fed7aa;">${data.concept.subtitle}</span>
+        </div>`;
+      box.innerHTML = renderPackages(data.plan.packages);
+    }
+
+    async function searchFlightsUI() {
+      const box = document.getElementById('flightResults');
+      box.innerHTML = '<div class="loader">✈️ Google Flights üzerinden IST/SAW canlı fiyatları çekiliyor...</div>';
+      const qs = new URLSearchParams({
+        origin: document.getElementById('flOrigin').value,
+        destination: document.getElementById('flDest').value,
+        depart_date: document.getElementById('flDep').value,
+        return_date: document.getElementById('flRet').value,
+      });
+      const res = await fetch('/api/flights?' + qs);
+      const data = await res.json();
+      const rows = (data.flights || []).map(f => `
+        <tr>
+          <td><strong style="color:var(--orange);font-size:15px;">${f.price_fmt}</strong></td>
+          <td>${f.origin} → ${f.destination}</td>
+          <td>${f.airline_str}</td>
+          <td><span class="badge ${f.stops === 0 ? 'badge-green' : 'badge-cyan'}">${f.stops_label}</span></td>
+          <td>${f.duration_str}</td>
+          <td>${f.departure}</td>
+        </tr>`).join('');
+      const links = (data.booking_links || []).map(l => `<a class="btn btn-sm ${l.tag === 'hack' ? 'btn-orange' : 'btn-ghost'}" href="${l.url}" target="_blank">${l.provider} →</a>`).join('');
+      const notes = (data.hack_notes || []).map(n => `<div class="tip-box" style="margin-bottom:8px;">${n}</div>`).join('');
+      box.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong>${data.origin_airports.join(' / ')} → ${data.destination_name} (${data.depart_date})</strong>
+            <span class="badge ${data.is_live ? 'badge-green' : 'badge-orange'}">${data.is_live ? data.count + ' Canlı Uçuş Bulundu' : 'Tahmini Referans'}</span>
+          </div>
+          ${notes}
+          <div class="link-row" style="margin:12px 0 16px;">${links}</div>
+          ${rows ? `<table><thead><tr><th>Fiyat</th><th>Rota</th><th>Havayolu</th><th>Aktarma</th><th>Süre</th><th>Kalkış</th></tr></thead><tbody>${rows}</tbody></table>` :
+            `<div class="tip-box">Şu an bu tarihte canlı sonuç dönmedi. ${data.estimated_reference ? 'Tahmini referans: ' + data.estimated_reference.price_fmt : ''} Yukarıdaki Enuygun / Kiwi / Google Flights linklerinden anında kontrol edebilirsin.</div>`}
+        </div>`;
+    }
+
+    async function searchStaysUI() {
+      const box = document.getElementById('staysResults');
+      box.innerHTML = '<div class="loader">🏨 Konaklama ve araç kiralama bütçesi hesaplanıyor...</div>';
+      const qs = new URLSearchParams({
+        destination: document.getElementById('stDest').value,
+        checkin: document.getElementById('stCheckin').value,
+        nights: document.getElementById('stNights').value,
+        adults: document.getElementById('stAdults').value,
+        include_car: true,
+      });
+      const res = await fetch('/api/stays-cars?' + qs);
+      const d = await res.json();
+      box.innerHTML = `
+        <div class="cards-grid">
+          <div class="pkg-card">
+            <h3 class="pkg-title">🛏️ Öğrenci Hosteli / Pansiyon</h3>
+            <div class="price-big">${d.estimates.hostel_or_pansiyon.total_fmt}</div>
+            <div class="pkg-sub">${d.estimates.hostel_or_pansiyon.per_night_fmt} / gece • ${d.nights} gece (${d.checkin} → ${d.checkout})</div>
+            <div class="tip-box">${d.student_tip}</div>
+            <div class="link-row">${d.stay_links.map(l => `<a class="btn btn-sm" href="${l.url}" target="_blank">${l.provider}</a>`).join('')}</div>
+          </div>
+          <div class="pkg-card">
+            <h3 class="pkg-title">🏨 Ekonomik Otel</h3>
+            <div class="price-big">${d.estimates.budget_hotel.total_fmt}</div>
+            <div class="pkg-sub">${d.estimates.budget_hotel.per_night_fmt} / gece • Özel odalı 2-3★</div>
+          </div>
+          <div class="pkg-card">
+            <h3 class="pkg-title">🚗 Araç Kiralama</h3>
+            <div class="price-big">${d.estimates.car_rental.total_fmt}</div>
+            <div class="pkg-sub">${d.estimates.car_rental.per_day_fmt} / gün • 4 arkadaş bölüşünce: <strong>${d.estimates.car_rental.per_person_if_4_friends}</strong>/kişi</div>
+            <div class="link-row">${d.car_links.map(l => `<a class="btn btn-sm btn-orange" href="${l.url}" target="_blank">${l.provider}</a>`).join('')}</div>
+          </div>
+        </div>`;
+    }
+
+    async function loadDeals() {
+      window._dealsLoaded = true;
+      const box = document.getElementById('dealsResults');
+      box.innerHTML = '<div class="loader">🔥 Canlı kampanya ve error fare akışları taranıyor...</div>';
+      const qs = new URLSearchParams({
+        query: document.getElementById('dealQuery').value,
+        region: document.getElementById('dealRegion').value,
+        limit: 20,
+      });
+      const res = await fetch('/api/deals?' + qs);
+      const data = await res.json();
+      const dealCards = (data.deals || []).map(d => `
+        <div class="pkg-card">
+          <div class="pkg-head">
+            <span class="badge ${d.region === 'TR' ? 'badge-orange' : 'badge-cyan'}">${d.source}</span>
+          </div>
+          <h3 class="pkg-title" style="font-size:15px;">${d.title}</h3>
+          <div class="pkg-sub" style="line-height:1.45;">${d.summary}</div>
+          <div class="link-row"><a class="btn btn-sm" href="${d.link}" target="_blank">Fırsata Git →</a></div>
+        </div>`).join('');
+      const hubs = (data.campaign_hubs || []).map(h => `<a class="btn btn-sm btn-ghost" href="${h.url}" target="_blank">${h.name}</a>`).join('');
+      box.innerHTML = `
+        <div class="card">
+          <label>Hızlı Kampanya &amp; Havayolu Merkezleri</label>
+          <div class="link-row" style="margin-top:8px;">${hubs}</div>
+        </div>
+        <div class="cards-grid">${dealCards || '<div class="card">Eşleşen kampanya bulunamadı.</div>'}</div>`;
+    }
+
+    async function loadHolidays() {
+      window._holLoaded = true;
+      const box = document.getElementById('holidaysResults');
+      box.innerHTML = '<div class="loader">📅 Resmi tatiller yükleniyor...</div>';
+      const qs = new URLSearchParams({
+        country_code: document.getElementById('holCountry').value,
+        months_ahead: document.getElementById('holMonths').value,
+      });
+      const res = await fetch('/api/holidays?' + qs);
+      const data = await res.json();
+      const rows = (data.holidays || []).map(h => `
+        <tr>
+          <td><strong>${h.date}</strong> (${h.weekday})</td>
+          <td>${h.local_name}</td>
+          <td><span class="badge ${h.in_booking_window ? 'badge-orange' : 'badge-cyan'}">${h.days_until} gün</span></td>
+          <td>${h.bridge_tip}<br/><span style="color:var(--muted);font-size:11.5px;">${h.booking_status}</span></td>
+          <td><button class="btn btn-sm" onclick="planForHoliday('${h.suggested_depart}', ${h.suggested_days})">Paket Planla →</button></td>
+        </tr>`).join('');
+      box.innerHTML = `<div class="card"><table><thead><tr><th>Tarih</th><th>Tatil</th><th>Kalan</th><th>İzin Birleştirme &amp; Pencere</th><th>İşlem</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    function planForHoliday(dep, days) {
+      document.getElementById('planDate').value = dep;
+      document.getElementById('planDays').value = days;
+      showTab('plan', document.querySelectorAll('.nav-btn')[0]);
+      loadPackages();
+    }
+
+    async function sendMailUI(dryRun) {
+      const box = document.getElementById('mailResult');
+      box.innerHTML = '<div class="loader">📧 Konseptli HTML seyahat bülteni hazırlanıyor...</div>';
+      const res = await fetch('/api/mail/send', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          recipient_email: document.getElementById('mailTo').value,
+          concept_id: document.getElementById('mailConcept').value,
+          use_next_holiday: document.getElementById('mailHoliday').checked,
+          dry_run: dryRun,
+          live_flight_lookup: false,
+        }),
+      });
+      const d = await res.json();
+      box.innerHTML = `
+        <div class="card">
+          <strong>${d.subject}</strong>
+          <p style="color:var(--cyan);font-size:13px;">${d.status}</p>
+          <a class="btn btn-sm" href="${d.preview_url}" target="_blank">HTML Önizlemeyi Yeni Sekmede Aç →</a>
+          <iframe src="${d.preview_url}" style="width:100%;height:560px;border:1px solid var(--border);border-radius:12px;margin-top:14px;background:#030712;"></iframe>
+        </div>`;
+    }
+
+    async function loadTracked() {
+      const res = await fetch('/api/tracked');
+      const data = await res.json();
+      const rows = (data.routes || []).map(r => `
+        <tr>
+          <td><strong>${r.origin} → ${r.destination}</strong></td>
+          <td>${r.depart_date}</td>
+          <td style="color:var(--orange);font-weight:700;">≤ ${Number(r.target_price_try).toLocaleString('tr-TR')} ₺</td>
+          <td><button class="btn btn-sm btn-ghost" onclick="delTracked(${r.id})">Sil</button></td>
+        </tr>`).join('');
+      document.getElementById('trackedResults').innerHTML = `
+        <div class="card">
+          <table><thead><tr><th>Rota</th><th>Tarih</th><th>Hedef Fiyat</th><th></th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="4" style="color:var(--muted);">Henüz takip edilen rota yok.</td></tr>'}</tbody></table>
+        </div>`;
+    }
+
+    async function addTrackedUI() {
+      await fetch('/api/tracked', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          origin: document.getElementById('trOrig').value,
+          destination: document.getElementById('trDest').value,
+          depart_date: document.getElementById('trDate').value,
+          target_price_try: Number(document.getElementById('trPrice').value),
+        }),
+      });
+      loadTracked();
+    }
+
+    async function delTracked(id) {
+      await fetch('/api/tracked/' + id, { method: 'DELETE' });
+      loadTracked();
+    }
+
+    async function checkTrackedNow() {
+      const res = await fetch('/api/tracked/check', { method: 'POST' });
+      const d = await res.json();
+      alert(`Tarama tamamlandı! Hedefin altına düşen rota sayısı: ${d.triggered_count}`);
+    }
+
+    async function loadHacks() {
+      window._hacksLoaded = true;
+      const res = await fetch('/api/hacks');
+      const d = await res.json();
+      document.getElementById('hacksResults').innerHTML = (d.hacks || []).map(h => `
+        <div class="pkg-card">
+          <div class="pkg-head">
+            <h3 class="pkg-title" style="font-size:15.5px;">💡 ${h.title}</h3>
+            <span class="badge badge-green">${h.savings}</span>
+          </div>
+          <p style="margin:0;color:#cbd5e1;font-size:13px;line-height:1.5;">${h.summary}</p>
+        </div>`).join('');
+    }
+
+    async function saveSettingsUI() {
+      const res = await fetch('/api/profile', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          home_city: document.getElementById('setCity').value,
+          country_code: document.getElementById('setCountry').value,
+          currency: document.getElementById('setCurrency').value,
+          max_budget_try: Number(document.getElementById('setBudget').value),
+          digest_schedule: document.getElementById('setSchedule').value,
+          holiday_lead_days: Number(document.getElementById('setLead').value),
+          recipient_email: document.getElementById('setRecip').value,
+          smtp_host: document.getElementById('setSmtpHost').value,
+          smtp_port: Number(document.getElementById('setSmtpPort').value),
+          smtp_user: document.getElementById('setSmtpUser').value,
+          smtp_password: document.getElementById('setSmtpPass').value,
+        }),
+      });
+      const d = await res.json();
+      document.getElementById('settingsStatus').innerHTML = `<div class="card" style="border-color:var(--green);color:#6ee7b7;">✅ Ayarlar kaydedildi! Havalimanları: ${d.home_airports.join(', ')} • Takvim: ${d.country_code}</div>`;
+      loadProfile();
+    }
+
+    // Initial load
+    loadProfile().then(() => {
+      document.getElementById('planLive').checked = false; // İlk açılış anında yüklensin; kullanıcı canlı taramayı tek tıkla açabilir
+      loadPackages().then(() => { document.getElementById('planLive').checked = true; });
+    });
+  </script>
+</body>
+</html>

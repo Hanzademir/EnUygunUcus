@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UcuzaKaç Mini Radar</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f192d;
+      --border: #1e2e4d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --orange: #f97316;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, sans-serif;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 9px; }
+    .hdr img { width: 32px; height: 32px; border-radius: 8px; }
+    .hdr h1 { margin: 0; font-size: 16px; font-weight: 800; }
+    .hdr span { font-size: 11px; color: var(--cyan); display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      background: var(--cyan);
+      color: #06101f;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-orange { background: var(--orange); color: #fff; width: 100%; padding: 10px; font-size: 13px; }
+    .btn-ghost { background: #16233d; color: var(--text); border: 1px solid var(--border); }
+    .sec-title { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px; }
+    .deal-item {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .deal-item:last-child { border-bottom: none; }
+    .deal-item a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+    .deal-item a:hover { color: var(--cyan); }
+    .tag { font-size: 10px; font-weight: 800; color: var(--orange); margin-right: 5px; }
+    .escape-box {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-left">
+      <img src="/assets/logo.png" alt="Logo" />
+      <div>
+        <h1>UcuzaKaç Radar</h1>
+        <span>Anlık Öğrenci Fırsatları</span>
+      </div>
+    </div>
+    <a class="btn btn-ghost" href="/" target="_blank">Tam Panel ↗</a>
+  </div>
+
+  <div class="card">
+    <button class="btn btn-orange" onclick="rollRandom()">🎲 Bana Rastgele Ucuz Kaçış Bul!</button>
+    <div id="escapeBox" class="escape-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📅 Sıradaki Resmi Tatil</div>
+    <div id="nextHoliday" style="font-size:12.5px;color:#cbd5e1;">Yükleniyor...</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">🔥 Canlı Kampanya &amp; Hatalı Biletler</div>
+    <div id="miniDeals" style="color:var(--muted);font-size:12.5px;">Taranıyor...</div>
+  </div>
+
+  <script>
+    async function rollRandom() {
+      const box = document.getElementById('escapeBox');
+      box.style.display = 'block';
+      box.innerHTML = '🛰️ Vizesiz en ucuz rota seçiliyor...';
+      const res = await fetch('/api/random-escape?use_next_holiday=true&live=false');
+      const d = await res.json();
+      const top = (d.plan.packages || [])[0];
+      if (!top) { box.innerHTML = 'Rota bulunamadı.'; return; }
+      const flUrl = (top.links.flights[0] || {}).url || '#';
+      box.innerHTML = `
+        <div style="font-weight:800;color:#fdba74;margin-bottom:4px;">${d.concept.title}</div>
+        <div><strong>✈️ ${top.city}, ${top.country}</strong> — <span style="color:#6ee7b7;font-weight:800;">${top.totals.grand_total_fmt}</span> (${top.days} gün toplam!)</div>
+        <div style="color:#cbd5e1;font-size:11.5px;margin:4px 0;">📅 ${top.depart_date} → ${top.return_date} • 🛂 ${top.visa_status}</div>
+        <a class="btn" style="margin-top:6px;padding:6px 10px;font-size:11.5px;" href="${flUrl}" target="_blank">Uçuşlara Bak →</a>`;
+    }
+
+    async function init() {
+      try {
+        const [hRes, dRes] = await Promise.all([
+          fetch('/api/holidays?months_ahead=4'),
+          fetch('/api/deals?limit=5'),
+        ]);
+        const hData = await hRes.json();
+        const h = (hData.holidays || [])[0];
+        document.getElementById('nextHoliday').innerHTML = h
+          ? `<strong>${h.local_name}</strong> — ${h.date} (${h.days_until} gün kaldı)<br/><span style="color:#6ee7b7;font-size:11.5px;">${h.bridge_tip}</span>`
+          : 'Yaklaşan tatil bulunamadı.';
+
+        const dData = await dRes.json();
+        document.getElementById('miniDeals').innerHTML = (dData.deals || []).map(x => `
+          <div class="deal-item">
+            <span class="tag">[${x.source.split(' ')[0]}]</span>
+            <a href="${x.link}" target="_blank">${x.title}</a>
+          </div>`).join('') || 'Kampanya bulunamadı.';
+      } catch (e) {
+        document.getElementById('miniDeals').innerText = 'Bağlantı hatası.';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

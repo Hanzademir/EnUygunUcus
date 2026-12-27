@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ucuzakac": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "C:/Users/MSI/.gemini/antigravity/scratch/EnUygunUcus",
+        "ucuzakac-mcp"
+      ]
+    }
+  }
+}
