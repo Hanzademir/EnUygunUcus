@@ -1,28 +1,28 @@
-// UcuzaKaç Chrome/Edge Eklentisi — Tam Bağımsız + Yerel Sunucu Destekli
+// UcuzaKaç Chrome/Edge Eklentisi — Bağımsız + Yerel Sunucu Destekli
 let EUR_TRY = 42.5;
 
 const DESTS = [
-  { code: "SKP", city: "Üsküp", country: "Kuzey Makedonya", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 80, hostelEur: 11, foodEur: 13, tip: "Avrupa'nın en ucuz vizesiz başkenti; Ohrid Gölü'ne 3 saatte otobüsle geç!" },
-  { code: "SJJ", city: "Saraybosna", country: "Bosna-Hersek", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 95, hostelEur: 13, foodEur: 15, tip: "SAW çıkışlı AJet/Pegasus çok ucuz; Mostar'a tren ~7€." },
-  { code: "BEG", city: "Belgrad", country: "Sırbistan", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 100, hostelEur: 15, foodEur: 18, tip: "Hafta sonu kaçamağı için ideal; şehir içi otobüsler ücretsiz/çok ucuz." },
-  { code: "TIA", city: "Tiran", country: "Arnavutluk", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 88, hostelEur: 12, foodEur: 15, tip: "4 arkadaş araç kiralayıp Arnavutluk Rivierası'nı çok ucuza gezebilirsin." },
-  { code: "TBS", city: "Tiflis", country: "Gürcistan", region: "kafkasya", visa: "Sadece TC Kimlikle!", flightEur: 85, hostelEur: 10, foodEur: 14, tip: "Pasaport harcı yok! Metro ve yemek öğrenci bütçesinin favorisi." },
-  { code: "GYD", city: "Bakü", country: "Azerbaycan", region: "kafkasya", visa: "Kimlikle / 90 gün", flightEur: 110, hostelEur: 11, foodEur: 15, tip: "AJet SAW/ESB çıkışlı kampanyaları 90€ bandına düşer." },
-  { code: "KIX", city: "Osaka / Kyoto", country: "Japonya", region: "japonya", visa: "Vizesiz 90 gün", flightEur: 520, hostelEur: 20, foodEur: 25, tip: "Çin (China Southern/Air China) aktarmalı uçuşlar Tokyo'dan genelde daha ucuzdur! Agoda + kapsül otel kullan." },
-  { code: "NRT", city: "Tokyo", country: "Japonya", region: "japonya", visa: "Vizesiz 90 gün", flightEur: 550, hostelEur: 24, foodEur: 28, tip: "Direkt THY yerine Pekin/Guangzhou/Chengdu aktarmalı bilet ara; 7-Eleven & Matsuya ile yemek 15-20€." },
-  { code: "ICN", city: "Seul", country: "Güney Kore", region: "japonya", visa: "Vizesiz (K-ETA)", flightEur: 500, hostelEur: 18, foodEur: 22, tip: "Seul-Osaka arası Peach/Jeju Air 55€! Kore + Japonya kombosu yapılabilir." },
-  { code: "BKK", city: "Bangkok", country: "Tayland", region: "asya", visa: "Vizesiz 60 gün", flightEur: 440, hostelEur: 9, foodEur: 14, tip: "Air Arabia (SAW->Sharjah->BKK) en ucuz aktarma; havuzlu hostel 9€!" },
-  { code: "KUL", city: "Kuala Lumpur", country: "Malezya", region: "asya", visa: "Vizesiz 90 gün", flightEur: 450, hostelEur: 10, foodEur: 14, tip: "AirAsia merkezi: buradan Bali/Singapur/Japonya'ya 40-100€ zıplanır." },
-  { code: "ASR", city: "Kapadokya", country: "Türkiye", region: "yurtici", visa: "Yurt İçi", flightEur: 50, hostelEur: 13, foodEur: 11, tip: "Göreme mağara hostelleri 12-15€, gün doğumu terastan ücretsiz." },
-  { code: "AYT", city: "Antalya / Kaş", country: "Türkiye", region: "yurtici", visa: "Yurt İçi", flightEur: 55, hostelEur: 14, foodEur: 12, tip: "Olimpos bungalov ve Kaş pansiyonları bahar aylarında yarı fiyatına." }
+  { code: "SKP", city: "Üsküp", country: "Kuzey Makedonya", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 80, hostelEur: 11, foodEur: 13, tip: "Ohrid Gölü'ne otobüsle 3 saatte geçebilirsin; yemek ve hostel Avrupa'daki en düşük seviyede." },
+  { code: "SJJ", city: "Saraybosna", country: "Bosna-Hersek", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 95, hostelEur: 13, foodEur: 15, tip: "SAW çıkışlı AJet ve Pegasus seferleri en ekonomik; Mostar treni yaklaşık 7 €." },
+  { code: "BEG", city: "Belgrad", country: "Sırbistan", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 100, hostelEur: 15, foodEur: 18, tip: "Hafta sonu kaçamağı için uygun; şehir içi otobüsler ücretsiz veya çok ucuz." },
+  { code: "TIA", city: "Tiran", country: "Arnavutluk", region: "balkanlar", visa: "Vizesiz 90 gün", flightEur: 88, hostelEur: 12, foodEur: 15, tip: "4 arkadaş araç kiralayarak güney sahillerini kişi başı düşük maliyetle gezebilirsin." },
+  { code: "TBS", city: "Tiflis", country: "Gürcistan", region: "kafkasya", visa: "Yeni TC kimlikle", flightEur: 85, hostelEur: 10, foodEur: 14, tip: "Pasaport gerekmez; metro ve yerel yemekler öğrenci bütçesine çok uygun." },
+  { code: "GYD", city: "Bakü", country: "Azerbaycan", region: "kafkasya", visa: "Kimlikle 90 gün", flightEur: 110, hostelEur: 11, foodEur: 15, tip: "AJet SAW ve ESB çıkışlı kampanyaları 90 € bandına düşebiliyor." },
+  { code: "KIX", city: "Osaka / Kyoto", country: "Japonya", region: "japonya", visa: "Vizesiz 90 gün", flightEur: 520, hostelEur: 20, foodEur: 25, tip: "Çin ve Seul aktarmalı Osaka uçuşları genelde Tokyo'dan daha ucuz; Agoda kapsül otellerini incele." },
+  { code: "NRT", city: "Tokyo", country: "Japonya", region: "japonya", visa: "Vizesiz 90 gün", flightEur: 550, hostelEur: 24, foodEur: 28, tip: "Direkt THY yerine Seul, Pekin veya Guangzhou aktarmalı biletleri tara." },
+  { code: "ICN", city: "Seul", country: "Güney Kore", region: "japonya", visa: "Vizesiz (K-ETA)", flightEur: 500, hostelEur: 18, foodEur: 22, tip: "Seul-Osaka arası düşük bütçeli uçuşlarla iki ülkeyi tek rotada birleştirebilirsin." },
+  { code: "BKK", city: "Bangkok", country: "Tayland", region: "asya", visa: "Vizesiz 60 gün", flightEur: 440, hostelEur: 9, foodEur: 14, tip: "Air Arabia (SAW -> Sharjah -> BKK) sıkça en düşük aktarmalı fiyatı verir." },
+  { code: "KUL", city: "Kuala Lumpur", country: "Malezya", region: "asya", visa: "Vizesiz 90 gün", flightEur: 450, hostelEur: 10, foodEur: 14, tip: "AirAsia merkezi olduğu için Bali, Singapur veya Japonya'ya ucuz geçiş noktasıdır." },
+  { code: "ASR", city: "Kapadokya", country: "Türkiye", region: "yurtici", visa: "Yurt içi", flightEur: 50, hostelEur: 13, foodEur: 11, tip: "Göreme mağara hostelleri bahar ve sonbahar aylarında ekonomik." },
+  { code: "AYT", city: "Antalya / Kaş", country: "Türkiye", region: "yurtici", visa: "Yurt içi", flightEur: 55, hostelEur: 14, foodEur: 12, tip: "Olimpos ve Kaş pansiyonları Mayıs ve Eylül dönemlerinde yarı fiyatına iner." }
 ];
 
 const TOURS = {
-  TYO: { title: "Japonya (8 Gün — Tokyo/Kyoto/Osaka)", days: 8, tourMinEur: 2450, tourMaxEur: 3450, diyFlightEur: 540, hostelEur: 22, foodEur: 26, extraEur: 130, tourUrl: "https://www.tatilsepeti.com/japonya-turlari", note: "Turlarda (Tatilsepeti/Jolly/ETS) öğle-akşam yemekleri ve tek kişi oda farkı (+500€) genelde hariçtir!" },
-  BEG: { title: "Büyük Balkanlar (5 Gün — 3-5 Ülke)", days: 5, tourMinEur: 449, tourMaxEur: 779, diyFlightEur: 100, hostelEur: 14, foodEur: 16, extraEur: 35, tourUrl: "https://www.tatilsepeti.com/balkan-turlari", note: "Balkan turlarında ekstra tur paketleri (+150€) eklenince bireysel plan yarı fiyatına gelir." },
-  SKP: { title: "Kısa Balkanlar (4 Gün — Üsküp/Ohrid)", days: 4, tourMinEur: 299, tourMaxEur: 489, diyFlightEur: 80, hostelEur: 11, foodEur: 13, extraEur: 25, tourUrl: "https://www.tatilsepeti.com/balkan-turlari", note: "SAW çıkışlı AJet/Pegasus bileti + Hostelworld ile 4 gün aşırı ekonomik." },
-  TBS: { title: "Gürcistan (4 Gün — Tiflis Kimlikle)", days: 4, tourMinEur: 329, tourMaxEur: 499, diyFlightEur: 85, hostelEur: 10, foodEur: 14, extraEur: 20, tourUrl: "https://www.tatilsepeti.com/gurcistan-turlari", note: "Tiflis metro/yemek ucuz olduğu için bireysel gitmek hem özgür hem çok daha ucuz." },
-  BKK: { title: "Tayland (7 Gün — Bangkok)", days: 7, tourMinEur: 1299, tourMaxEur: 1799, diyFlightEur: 440, hostelEur: 9, foodEur: 14, extraEur: 45, tourUrl: "https://www.tatilsepeti.com/tayland-turlari", note: "Tayland'da hostel 9€ + yemek 14€; bireysel plan tura göre %50+ tasarruf sağlar." }
+  TYO: { title: "Japonya (8 gün)", days: 8, tourMinEur: 2450, tourMaxEur: 3450, diyFlightEur: 540, hostelEur: 22, foodEur: 26, extraEur: 130, tourUrl: "https://www.tatilsepeti.com/japonya-turlari", note: "Turlarda öğle-akşam yemekleri ve tek kişi oda farkı (~500 €) genelde hariçtir." },
+  BEG: { title: "Büyük Balkanlar (5 gün)", days: 5, tourMinEur: 449, tourMaxEur: 779, diyFlightEur: 100, hostelEur: 14, foodEur: 16, extraEur: 35, tourUrl: "https://www.tatilsepeti.com/balkan-turlari", note: "Ekstra tur paketleri (+150 €) eklendiğinde bireysel plan yarı fiyatına iner." },
+  SKP: { title: "Kısa Balkanlar (4 gün)", days: 4, tourMinEur: 299, tourMaxEur: 489, diyFlightEur: 80, hostelEur: 11, foodEur: 13, extraEur: 25, tourUrl: "https://www.tatilsepeti.com/balkan-turlari", note: "SAW çıkışlı AJet veya Pegasus + hostel ile 4 gün çok daha ekonomik." },
+  TBS: { title: "Gürcistan (4 gün)", days: 4, tourMinEur: 329, tourMaxEur: 499, diyFlightEur: 85, hostelEur: 10, foodEur: 14, extraEur: 20, tourUrl: "https://www.tatilsepeti.com/gurcistan-turlari", note: "Tiflis metro ve yemek fiyatları düşük olduğu için bireysel plan avantajlı." },
+  BKK: { title: "Tayland (7 gün)", days: 7, tourMinEur: 1299, tourMaxEur: 1799, diyFlightEur: 440, hostelEur: 9, foodEur: 14, extraEur: 45, tourUrl: "https://www.tatilsepeti.com/tayland-turlari", note: "Hostel 9 € ve yemek 14 € bandında; bireysel plan %50 üzeri tasarruf sağlar." }
 };
 
 function fmtTry(eur) {
@@ -35,7 +35,6 @@ function futureDate(days) {
   return d.toISOString().slice(0, 10);
 }
 
-// Tab switching
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -54,7 +53,7 @@ async function loadFx() {
       const j = await r.json();
       if (j.rates && j.rates.TRY) {
         EUR_TRY = j.rates.TRY;
-        document.getElementById("fxLabel").textContent = `Canlı Kur: 1€ = ${EUR_TRY.toFixed(2)} ₺`;
+        document.getElementById("fxLabel").textContent = `1 EUR = ${EUR_TRY.toFixed(2)} TRY`;
       }
     }
   } catch (e) {}
@@ -70,7 +69,7 @@ function renderPackages(overrideList = null) {
   const ret = futureDate(35 + days);
 
   const list = overrideList || DESTS.filter((d) => d.region === region);
-  const html = list.map((d) => {
+  document.getElementById("pkgList").innerHTML = list.map((d) => {
     const flightTry = d.flightEur * EUR_TRY;
     const totalEur = d.flightEur + d.hostelEur * nights + d.foodEur * days;
     const overBudget = flightTry > 30000;
@@ -81,28 +80,27 @@ function renderPackages(overrideList = null) {
       : `https://www.hostelworld.com/st/hostels/?search_keywords=${encodeURIComponent(d.city)}&dateFrom=${dep}&dateTo=${ret}`;
 
     return `
-      <div class="card">
+      <article class="card">
+        <div class="route-strip">
+          <span>IST/SAW — ${d.code}</span>
+          <span>${d.visa}</span>
+        </div>
         <div class="row">
-          <strong style="font-size:14px;">✈️ ${d.city}, ${d.country}</strong>
-          <span class="badge ${overBudget ? 'b-orange' : 'b-green'}">${d.visa}</span>
-        </div>
-        <div class="row" style="margin-top:5px;">
+          <strong style="font-size:15px;font-weight:500;">${d.city}, ${d.country}</strong>
           <span class="price">${fmtTry(totalEur)}</span>
-          <span class="small">${days} gün toplam (uçak + hostel + yemek)</span>
         </div>
-        <div class="small" style="margin-top:4px;">
-          Uçak: <strong>${fmtTry(d.flightEur)}</strong> • Hostel (${nights}g): <strong>${fmtTry(d.hostelEur * nights)}</strong>
+        <div class="meta" style="margin-top:4px;">
+          Uçak <span class="mono">${fmtTry(d.flightEur)}</span> · Hostel (${nights}g) <span class="mono">${fmtTry(d.hostelEur * nights)}</span>
         </div>
-        ${overBudget ? `<div class="tip" style="border-color:#f97316;background:rgba(249,115,22,0.12);">⚠️ Uçak bileti 30.000 ₺ öğrenci eşiğine yakın/üzerinde! Daha ucuz alternatif için Balkanlar veya Tiflis'e göz at.</div>` : ""}
-        <div class="tip">🎒 ${d.tip}</div>
+        ${overBudget ? `<p class="warn-note">Uçuş 30.000 ₺ öğrenci eşiğine yakın veya üzerinde. Daha düşük bütçe için Balkanlar veya Tiflis incelenebilir.</p>` : ""}
+        <p class="note">${d.tip}</p>
         <div class="links">
-          <a class="btn" href="${gfUrl}" target="_blank">Google Flights</a>
-          <a class="btn btn-orange" href="${kiwiUrl}" target="_blank">Kiwi Aktarma</a>
-          <a class="btn btn-ghost" href="${stayUrl}" target="_blank">Hostel/Otel</a>
+          <a class="btn btn-primary" href="${gfUrl}" target="_blank">Google Flights</a>
+          <a class="btn btn-secondary" href="${kiwiUrl}" target="_blank">Kiwi</a>
+          <a class="btn btn-secondary" href="${stayUrl}" target="_blank">Hostel</a>
         </div>
-      </div>`;
+      </article>`;
   }).join("");
-  document.getElementById("pkgList").innerHTML = html;
 }
 
 function renderTourComparison() {
@@ -113,45 +111,45 @@ function renderTourComparison() {
   const tourRealMinEur = t.tourMinEur + t.foodEur * 0.6 * t.days;
   const diffEur = Math.round(tourRealMinEur - diyEur);
   const pct = Math.round((diffEur / tourRealMinEur) * 100);
-  const flightTry = t.diyFlightEur * EUR_TRY;
+  const maxEur = Math.max(diyEur, tourRealMinEur, 1);
+  const diyW = Math.round((diyEur / maxEur) * 100);
+  const tourW = Math.round((tourRealMinEur / maxEur) * 100);
 
   document.getElementById("tourResult").innerHTML = `
-    <div class="card">
-      <strong style="font-size:14px;">${t.title}</strong>
-      <div class="row" style="margin-top:8px;">
-        <div><span class="small">🎒 Bireysel (DIY)</span><div class="price" style="color:#10b981;">${fmtTry(diyEur)}</div></div>
-        <div style="text-align:right;"><span class="small">🚌 Tur (Tatilsepeti/Jolly/ETS)</span><div class="price">${fmtTry(t.tourMinEur)}+</div></div>
+    <article class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <strong style="font-size:15px;font-weight:500;">${t.title}</strong>
+        <span class="mono" style="font-size:12px;color:var(--positive);">-%${pct} bireysel</span>
       </div>
-      <div class="small" style="margin-top:6px;">
-        • Bireysel Uçak: <strong>${fmtTry(t.diyFlightEur)}</strong> | Hostel: <strong>${fmtTry(t.hostelEur * nights)}</strong><br/>
-        • Tur Aralığı: <strong>${fmtTry(t.tourMinEur)} – ${fmtTry(t.tourMaxEur)}</strong> (yemek/tek kişi farkı hariç)
-      </div>
-      <div class="tip" style="border-color:#10b981;">
-        ✅ <strong>Sonuç:</strong> Bireysel gitmek tura göre yaklaşık <strong>${fmtTry(diffEur)} (%${pct}) daha ucuz!</strong><br/>
-        ${t.note}
-      </div>
-      ${flightTry > 22000 ? `<div class="tip" style="border-color:#f97316;background:rgba(249,115,22,0.12);">💡 <strong>Öğrenci Bütçe Uyarısı:</strong> Bu rotada sadece uçak ${fmtTry(t.diyFlightEur)} civarında. 30.000 ₺ altı tam tatil için <strong>Üsküp, Saraybosna, Belgrad veya Tiflis</strong> çok daha avantajlı!</div>` : ""}
+
+      <div class="row"><span class="meta">Bireysel öğrenci planı</span><span class="mono">${fmtTry(diyEur)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${diyW}%;background:var(--accent);"></div></div>
+
+      <div class="row"><span class="meta">Tur (Tatilsepeti / Jolly / ETS + yemek)</span><span class="mono">${fmtTry(tourRealMinEur)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${tourW}%;background:var(--raised-hover);"></div></div>
+
+      <p class="note">Bireysel gitmek tura göre yaklaşık <strong style="color:var(--text);">${fmtTry(diffEur)}</strong> daha ucuz. ${t.note}</p>
+
       <div class="links">
-        <a class="btn btn-ghost" href="${t.tourUrl}" target="_blank">Tatilsepeti Turlarına Bak →</a>
-        <a class="btn" href="https://www.kiwi.com/tr/search/results/IST/${key}/${futureDate(40)}/${futureDate(40 + t.days)}?sortBy=price" target="_blank">Bireysel Uçak Ara →</a>
+        <a class="btn btn-primary" href="https://www.kiwi.com/tr/search/results/IST/${key}/${futureDate(40)}/${futureDate(40 + t.days)}?sortBy=price" target="_blank">Bireysel uçuş ara</a>
+        <a class="btn btn-secondary" href="${t.tourUrl}" target="_blank">Tatilsepeti turları</a>
       </div>
-    </div>`;
+    </article>`;
 }
 
 async function loadDeals() {
   const box = document.getElementById("dealsBox");
-  box.innerHTML = "🔥 Canlı kampanyalar çekiliyor...";
+  box.innerHTML = "Taranıyor";
   const items = [];
   for (const src of [
-    { name: "UcuzaUçak TR", url: "https://ucuzaucak.net/feed/" },
+    { name: "UcuzaUçak", url: "https://ucuzaucak.net/feed/" },
     { name: "Travel-Dealz", url: "https://travel-dealz.com/feed/" }
   ]) {
     try {
       const r = await fetch(src.url);
       if (!r.ok) continue;
       const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
-      const nodes = Array.from(xml.querySelectorAll("item")).slice(0, 5);
-      nodes.forEach((n) => {
+      Array.from(xml.querySelectorAll("item")).slice(0, 5).forEach((n) => {
         items.push({
           src: src.name,
           title: n.querySelector("title")?.textContent || "",
@@ -161,8 +159,8 @@ async function loadDeals() {
     } catch (e) {}
   }
   box.innerHTML = items.length
-    ? items.map((i) => `<div class="deal"><span class="badge b-orange" style="margin-right:5px;">${i.src}</span><a href="${i.link}" target="_blank">${i.title}</a></div>`).join("")
-    : "Canlı RSS akışı alınamadı. İnternet bağlantını kontrol et.";
+    ? items.map((i) => `<div class="deal-row"><a href="${i.link}" target="_blank">${i.title}</a><span class="mono meta" style="flex-shrink:0;">${i.src}</span></div>`).join("")
+    : "Canlı akış alınamadı";
 }
 
 async function loadHolidays() {
@@ -175,10 +173,10 @@ async function loadHolidays() {
     const today = new Date().toISOString().slice(0, 10);
     const upcoming = list.filter((h) => h.date >= today).slice(0, 5);
     box.innerHTML = upcoming.length
-      ? upcoming.map((h) => `<div class="deal"><strong>${h.date}</strong> — ${h.localName}</div>`).join("")
-      : "Bu yıl için kalan resmi tatil yok; gelecek yıl takvimini kontrol et.";
+      ? upcoming.map((h) => `<div class="deal-row"><span>${h.localName}</span><span class="mono meta">${h.date}</span></div>`).join("")
+      : "Bu yıl için kalan resmi tatil yok";
   } catch (e) {
-    box.innerHTML = "Tatil verisi alınamadı.";
+    box.innerHTML = "Tatil verisi alınamadı";
   }
 }
 
@@ -200,8 +198,7 @@ document.getElementById("saveCfgBtn").addEventListener("click", async () => {
     countryCode: document.getElementById("cfgCountry").value.toUpperCase()
   };
   await chrome.storage.local.set(cfg);
-  document.getElementById("cfgStatus").textContent = "✅ Eklenti ayarları kaydedildi!";
-  // Yerel UcuzaKaç sunucusu açıksa ona da senkronla
+  document.getElementById("cfgStatus").textContent = "Ayarlar kaydedildi";
   fetch("http://127.0.0.1:8765/api/profile", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -211,7 +208,7 @@ document.getElementById("saveCfgBtn").addEventListener("click", async () => {
 
 document.getElementById("sendMailBtn").addEventListener("click", async () => {
   const status = document.getElementById("cfgStatus");
-  status.textContent = "📧 Yerel UcuzaKaç sunucusu üzerinden bülten tetikleniyor...";
+  status.textContent = "Bülten hazırlanıyor";
   try {
     const r = await fetch("http://127.0.0.1:8765/api/mail/send", {
       method: "POST",
@@ -219,13 +216,12 @@ document.getElementById("sendMailBtn").addEventListener("click", async () => {
       body: JSON.stringify({ recipient_email: document.getElementById("cfgEmail").value, dry_run: false, live_flight_lookup: false })
     });
     const j = await r.json();
-    status.textContent = j.status || "Tamamlandı!";
+    status.textContent = j.status || "Tamamlandı";
   } catch (e) {
-    status.textContent = "⚠️ Mail göndermek için önce yerel uygulamayı (start_tray.bat) çalıştır.";
+    status.textContent = "Mail için yerel sunucuyu (start_tray.bat) çalıştır";
   }
 });
 
-// Başlangıçta kayıtlı ayarları ve canlı kuru yükle
 chrome.storage.local.get(["userEmail", "homeCity", "countryCode"]).then((s) => {
   if (s.userEmail) document.getElementById("cfgEmail").value = s.userEmail;
   if (s.homeCity) document.getElementById("cfgCity").value = s.homeCity;
