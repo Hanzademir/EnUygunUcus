@@ -21,6 +21,7 @@ from ucuzakac.services.mailer import send_concept_digest_email
 from ucuzakac.services.planner import CONCEPTS, generate_random_concept_trip, plan_student_trips
 from ucuzakac.services.scheduler import check_tracked_routes_once
 from ucuzakac.services.stays_cars import search_stays_and_cars
+from ucuzakac.services.tours import compare_tour_vs_diy
 
 mcp = _MCPServer(
     name="ucuzakac",
@@ -302,6 +303,27 @@ def check_price_alerts_now() -> str:
 def get_route_price_history(origin: str, destination: str) -> str:
     """Belirli bir rota için SQLite'da kaydedilmiş geçmiş fiyat noktalarını döndürür."""
     return _dump({"history": get_price_history(origin, destination)})
+
+
+@mcp.tool()
+def compare_tour_vs_diy_plan(
+    destination_code: str = "TYO",
+    days: int = 8,
+    live_rt_flight_try: float | None = None,
+    round_trip_threshold_try: float = 30000.0,
+) -> str:
+    """
+    Tatilsepeti / Jolly / Etstur tur fiyatları ile Bireysel (DIY) öğrenci planını karşılaştırır.
+    Uçak bileti gidiş-dönüş eşiğini (varsayılan 30.000 TL) aşıyorsa otomatik bütçe uyarısı verir.
+    """
+    return _dump(
+        compare_tour_vs_diy(
+            destination_code=destination_code,
+            days=days,
+            live_rt_flight_try=live_rt_flight_try,
+            round_trip_threshold_try=round_trip_threshold_try,
+        )
+    )
 
 
 @mcp.tool()

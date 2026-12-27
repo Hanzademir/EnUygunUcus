@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "UcuzaKaç — Öğrenci Bütçesi Ucuz Uçuş & Vizesiz Seyahat Radarı",
+  "version": "1.0.0",
+  "description": "Türkiye tabanlı vizesiz öğrenci paketleri, Japonya/Asya aktarma hackleri, Tur vs Bireysel karşılaştırma, canlı kampanyalar ve tatil takvimi.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UcuzaKaç Seyahat Radarı",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://date.nager.at/*",
+    "https://open.er-api.com/*",
+    "https://ucuzaucak.net/*",
+    "https://travel-dealz.com/*",
+    "http://127.0.0.1:8765/*"
+  ]
+}

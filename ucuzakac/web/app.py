@@ -29,6 +29,7 @@ from ucuzakac.services.mailer import send_concept_digest_email
 from ucuzakac.services.planner import CONCEPTS, generate_random_concept_trip, plan_student_trips
 from ucuzakac.services.scheduler import check_tracked_routes_once
 from ucuzakac.services.stays_cars import search_stays_and_cars
+from ucuzakac.services.tours import compare_tour_vs_diy
 
 STATIC_DIR = Path(__file__).parent / "static"
 ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
@@ -249,6 +250,21 @@ def api_holidays(country_code: str = "", months_ahead: int = 8) -> dict[str, Any
 @app.get("/api/hacks")
 def api_hacks() -> dict[str, Any]:
     return {"hacks": TRAVEL_HACKS, "sources": DEAL_SOURCES}
+
+
+@app.get("/api/tour-vs-diy")
+def api_tour_vs_diy(
+    destination: str = "TYO",
+    days: int | None = None,
+    live_rt_flight_try: float | None = None,
+    threshold_try: float = 30000.0,
+) -> dict[str, Any]:
+    return compare_tour_vs_diy(
+        destination_code=destination,
+        days=days,
+        live_rt_flight_try=live_rt_flight_try,
+        round_trip_threshold_try=threshold_try,
+    )
 
 
 @app.post("/api/mail/send")

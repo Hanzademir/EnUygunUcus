@@ -58,7 +58,16 @@ uv run ucuzakac-desktop
 
 ## 🖥️ Nasıl Kullanılır? (3 Farklı Yol)
 
-### 1️⃣ Masaüstü Uygulaması + Sistem Tepsisi & Mini Pop-up
+### 1️⃣ Google Chrome / Edge Tarayıcı Eklentisi (Önerilen!)
+
+`extension/` klasörü, sıfır kurulumla çalışan **Manifest V3 Chrome/Edge eklentisidir** (canlı döviz kuru, Tur vs Bireysel karşılaştırma, vizesiz öğrenci paketleri, canlı RSS kampanyalar ve tatil takvimi doğrudan eklenti içinde çalışır):
+
+1. Google Chrome'da adres çubuğuna `chrome://extensions` yaz (Edge için `edge://extensions`).
+2. Sağ üstten **Geliştirici Modu (Developer mode)** anahtarını aç.
+3. **Paketlenmemiş öğe yükle (Load unpacked)** butonuna tıkla ve bu repodaki `extension/` klasörünü seç.
+4. Eklentiyi araç çubuğuna sabitle (📌) — tek tıkla her an aç!
+
+### 2️⃣ Masaüstü Uygulaması + Sistem Tepsisi & Mini Pop-up
 ```bash
 uv run ucuzakac-desktop
 ```

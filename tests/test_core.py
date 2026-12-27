@@ -61,3 +61,6 @@ def test_fastapi_endpoints() -> None:
     assert client.get("/popup").status_code == 200
     assert client.get("/api/destinations?region=japonya_kore").status_code == 200
     assert client.get("/api/hacks").status_code == 200
+    r_tour = client.get("/api/tour-vs-diy?destination=TYO&live_rt_flight_try=43233")
+    assert r_tour.status_code == 200
+    assert r_tour.json()["comparison"]["exceeds_student_flight_limit"] is True
